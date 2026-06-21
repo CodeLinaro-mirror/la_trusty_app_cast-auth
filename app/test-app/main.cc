@@ -242,6 +242,8 @@ static void CastAuthTest_SetUp(CastAuthTest_t* state) {
             android::RpcTransportCtxFactoryTipcTrusty::make());
     ASSERT_NE(nullptr, state->sess.get());
 
+    ASSERT_TRUE(state->sess->setProtocolVersion(2));
+
     status = state->sess->setupPreconnectedClient(
             std::move(chan), []() { return android::binder::unique_fd(); });
     ASSERT_EQ(android::OK, status);

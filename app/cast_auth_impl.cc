@@ -243,6 +243,11 @@ int CastAuthImpl::runService() {
         return EXIT_FAILURE;
     }
 
+    if (!srv->setProtocolVersion(2)) {
+        TLOGE("Failed to set binder RPC protocol version to 2\n");
+        return EXIT_FAILURE;
+    }
+
     android::sp<CastAuthImpl> cast_auth = android::sp<CastAuthImpl>::make();
     srv->setRootObject(cast_auth);
 
